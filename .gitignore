@@ -1,0 +1,40 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Java / Maven / Gradle
+target/
+build/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# Spring Boot
+application-local.yml
+application-local.properties
+*.log
+
+# Node / React / Vite
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+frontend/.vite/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+!terraform.tfvars.example
+terraform.tfvars
+*.tfplan
+crash.log
+crash.*.log

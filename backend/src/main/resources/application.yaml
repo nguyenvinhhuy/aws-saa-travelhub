@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: travelhub-backend
+
+  # Secret RDS-managed (manage_master_user_password=true) chứa sẵn
+  # username/password/host/port/dbname dạng JSON — import trực tiếp thành
+  # property, không cần tự parse.
+  config:
+    import: "aws-secretsmanager:${RDS_SECRET_ARN}"
+
+  datasource:
+    url: jdbc:postgresql://${host}:${port}/${dbname}
+    username: ${username}
+    password: ${password}
+
+  jpa:
+    hibernate:
+      # KHÔNG dùng "update" — Flyway quản lý schema, Hibernate chỉ verify
+      # entity mapping khớp với schema đã migrate, phát hiện lệch sớm.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:ap-southeast-1}
+
+app:
+  jwt:
+    # Secret HMAC ký JWT — lấy qua env var lúc chạy (sẽ chuyển vào Secrets
+    # Manager riêng nếu mở rộng phase Security sau này), KHÔNG hardcode.
+    secret: ${JWT_SECRET}
+    access-token-ttl-ms: 900000
+    refresh-token-ttl-ms: 604800000
+  dynamodb:
+    table-name: ${DYNAMODB_TABLE_NAME:travelhub-sessions}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

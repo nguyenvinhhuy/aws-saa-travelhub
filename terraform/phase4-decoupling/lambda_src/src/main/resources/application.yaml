@@ -1,0 +1,6 @@
+spring:
+  cloud:
+    function:
+      definition: processOrders
+  main:
+    web-application-type: none

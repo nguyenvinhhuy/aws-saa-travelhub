@@ -1,0 +1,13 @@
+aws_region            = "ap-southeast-1"
+project_name          = "travelhub"
+vpc_cidr              = "10.0.0.0/16"
+availability_zones    = ["ap-southeast-1a", "ap-southeast-1b"]
+public_subnet_cidrs   = ["10.0.0.0/24", "10.0.1.0/24"]
+private_subnet_cidrs  = ["10.0.10.0/24", "10.0.11.0/24"]
+
+# Lấy IP hiện tại: curl.exe ifconfig.me   (nhớ thêm /32)
+my_ip_cidr            = "203.0.113.10/32"
+
+# Để private subnet có internet ra ngoài, bật true (tốn ~$0, free tier t3.micro).
+# Nếu chỉ học networking (VPC/subnet/route table), để false là đủ và rẻ nhất.
+enable_nat_instance   = false

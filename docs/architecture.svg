@@ -1,0 +1,111 @@
+<svg width="100%" viewBox="0 0 680 810" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Sơ đồ kiến trúc TravelHub</title>
+<desc>Người dùng qua Route 53 tới CloudFront phục vụ frontend tĩnh từ S3, và tới ALB trong VPC dẫn vào Auto Scaling Group EC2, kết nối RDS MySQL và DynamoDB. Đơn hàng được xử lý bất đồng bộ qua SQS, Lambda, SNS và SES. Màu box theo đúng bảng màu phân loại chính thức của AWS Architecture Icons.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+.t{font:500 14px sans-serif;fill:#1a1a1a;text-anchor:middle}
+.ts{font:400 12px sans-serif;fill:#555;text-anchor:middle}
+.lbl{font:500 12px sans-serif;fill:#666}
+.leg{font:400 11px sans-serif;fill:#555}
+.arr{stroke:#999;stroke-width:1.5;fill:none;marker-end:url(#arrow)}
+.vpc{fill:none;stroke:#999;stroke-width:1;stroke-dasharray:4 3}
+.box-neutral{fill:#f7f7f8;stroke:#c9c9cf;stroke-width:0.8}
+.box-compute{fill:#ED7100;fill-opacity:0.10;stroke:#ED7100;stroke-width:1}
+.box-storage{fill:#7AA116;fill-opacity:0.10;stroke:#7AA116;stroke-width:1}
+.box-db{fill:#E7157B;fill-opacity:0.10;stroke:#E7157B;stroke-width:1}
+.box-net{fill:#8C4FFF;fill-opacity:0.10;stroke:#8C4FFF;stroke-width:1}
+.box-integ{fill:#C925D1;fill-opacity:0.10;stroke:#C925D1;stroke-width:1}
+</style>
+
+<!-- VPC boundary -->
+<rect class="vpc" x="390" y="185" width="250" height="305" rx="8"/>
+<text class="lbl" x="400" y="203">VPC (2 AZ)</text>
+
+<!-- Arrows -->
+<line class="arr" x1="340" y1="74" x2="340" y2="106"/>
+<line class="arr" x1="340" y1="170" x2="172" y2="206"/>
+<line class="arr" x1="340" y1="170" x2="508" y2="206"/>
+<line class="arr" x1="170" y1="270" x2="170" y2="306"/>
+<line class="arr" x1="510" y1="270" x2="510" y2="306"/>
+<line class="arr" x1="510" y1="370" x2="510" y2="406"/>
+<line class="arr" x1="510" y1="370" x2="558" y2="496"/>
+<line class="arr" x1="510" y1="370" x2="252" y2="496"/>
+<line class="arr" x1="250" y1="560" x2="250" y2="586"/>
+<line class="arr" x1="250" y1="650" x2="172" y2="676"/>
+<line class="arr" x1="250" y1="650" x2="338" y2="676"/>
+
+<!-- User (không phải AWS service, giữ neutral) -->
+<rect class="box-neutral" x="280" y="30" width="120" height="44" rx="4"/>
+<text class="t" x="340" y="57">Người dùng</text>
+
+<!-- Route 53 -->
+<rect class="box-net" x="260" y="110" width="160" height="60" rx="4"/>
+<text class="t" x="340" y="134">Route 53</text>
+<text class="ts" x="340" y="152">DNS + health check</text>
+
+<!-- CloudFront -->
+<rect class="box-net" x="105" y="210" width="130" height="60" rx="4"/>
+<text class="t" x="170" y="234">CloudFront</text>
+<text class="ts" x="170" y="252">CDN cache tĩnh</text>
+
+<!-- ALB -->
+<rect class="box-net" x="435" y="210" width="150" height="60" rx="4"/>
+<text class="t" x="510" y="234">ALB</text>
+<text class="ts" x="510" y="252">Cân bằng tải, 2 AZ</text>
+
+<!-- S3 -->
+<rect class="box-storage" x="90" y="310" width="160" height="60" rx="4"/>
+<text class="t" x="170" y="334">S3</text>
+<text class="ts" x="170" y="352">Frontend tĩnh (OAC)</text>
+
+<!-- ASG (EC2) -->
+<rect class="box-compute" x="435" y="310" width="150" height="60" rx="4"/>
+<text class="t" x="510" y="334">ASG (EC2)</text>
+<text class="ts" x="510" y="352">Auto scaling + SSM</text>
+
+<!-- RDS -->
+<rect class="box-db" x="420" y="410" width="180" height="60" rx="4"/>
+<text class="t" x="510" y="434">RDS MySQL</text>
+<text class="ts" x="510" y="452">Single-AZ, managed pwd</text>
+
+<!-- DynamoDB -->
+<rect class="box-db" x="485" y="500" width="150" height="60" rx="4"/>
+<text class="t" x="560" y="524">DynamoDB</text>
+<text class="ts" x="560" y="542">Session, giỏ hàng</text>
+
+<!-- SQS -->
+<rect class="box-integ" x="175" y="500" width="150" height="60" rx="4"/>
+<text class="t" x="250" y="524">SQS</text>
+<text class="ts" x="250" y="542">Hàng đợi đơn hàng</text>
+
+<!-- Lambda -->
+<rect class="box-compute" x="185" y="590" width="130" height="60" rx="4"/>
+<text class="t" x="250" y="614">Lambda</text>
+<text class="ts" x="250" y="632">Xử lý đơn hàng</text>
+
+<!-- SNS -->
+<rect class="box-integ" x="120" y="680" width="100" height="60" rx="4"/>
+<text class="t" x="170" y="704">SNS</text>
+<text class="ts" x="170" y="722">Thông báo</text>
+
+<!-- SES -->
+<rect class="box-integ" x="275" y="680" width="130" height="60" rx="4"/>
+<text class="t" x="340" y="704">SES</text>
+<text class="ts" x="340" y="722">Email xác nhận</text>
+
+<!-- Legend: đúng màu category chính thức của AWS Architecture Icons -->
+<rect x="60" y="758" width="12" height="12" fill="#ED7100"/>
+<text class="leg" x="78" y="768">Compute</text>
+<rect x="165" y="758" width="12" height="12" fill="#7AA116"/>
+<text class="leg" x="183" y="768">Storage</text>
+<rect x="260" y="758" width="12" height="12" fill="#E7157B"/>
+<text class="leg" x="278" y="768">Database</text>
+<rect x="365" y="758" width="12" height="12" fill="#8C4FFF"/>
+<text class="leg" x="383" y="768">Networking</text>
+<rect x="495" y="758" width="12" height="12" fill="#C925D1"/>
+<text class="leg" x="513" y="768">App Integration</text>
+</svg>

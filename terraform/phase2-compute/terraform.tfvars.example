@@ -1,0 +1,8 @@
+aws_region        = "ap-southeast-1"
+project_name      = "travelhub"
+instance_type     = "t3.micro"
+min_size          = 1
+max_size          = 3
+desired_capacity  = 2
+health_check_path = "/"
+cpu_target_value  = 50

@@ -1,0 +1,4 @@
+aws_region             = "ap-southeast-1"
+alert_email             = "huynv@kstns.biz"
+monthly_budget_limit    = 10
+warning_threshold_usd   = 5
