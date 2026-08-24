@@ -1,5 +1,5 @@
-# Budget tổng cho toàn bộ account, chạy 1 lần và giữ mãi (không destroy).
-# 2 lớp cảnh báo: FORECASTED ở ngưỡng cảnh báo sớm, ACTUAL ở ngưỡng limit.
+# Budget tổng cho toàn bộ account, chạy 1 lần và giữ mãi (không destroy). 2 lớp cảnh báo: FORECASTED ở ngưỡng cảnh báo
+# sớm, ACTUAL ở ngưỡng limit.
 
 resource "aws_budgets_budget" "travelhub_monthly" {
   name         = "travelhub-monthly-cost"

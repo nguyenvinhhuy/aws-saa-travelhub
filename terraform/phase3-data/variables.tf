@@ -16,7 +16,7 @@ variable "db_instance_class" {
 
 variable "db_engine_version" {
   type    = string
-  default = "8.0"
+  default = "18"
 }
 
 variable "db_allocated_storage" {
@@ -34,8 +34,8 @@ variable "db_username" {
   default = "travelhub_admin"
 }
 
-# KHÔNG có biến password — dùng manage_master_user_password = true để AWS
-# tự tạo/lưu password trong Secrets Manager, không đi qua Terraform state.
+# KHÔNG có biến password — dùng manage_master_user_password = true để AWS tự tạo/lưu password trong Secrets Manager,
+# không đi qua Terraform state.
 variable "multi_az" {
   description = "Bật Multi-AZ để thực hành (không free tier — bật thử vài giờ rồi tắt)"
   type        = bool

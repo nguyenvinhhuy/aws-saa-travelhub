@@ -5,8 +5,8 @@ resource "aws_autoscaling_group" "app" {
   max_size            = var.max_size
   desired_capacity    = var.desired_capacity
 
-  # ELB health check: instance bị ALB đánh unhealthy sẽ bị ASG terminate và
-  # thay instance mới — đúng cơ chế self-healing SAA-C03 hay hỏi.
+  # ELB health check: instance bị ALB đánh unhealthy sẽ bị ASG terminate và thay instance mới — đúng cơ chế self-healing
+  # SAA-C03 hay hỏi.
   health_check_type         = "ELB"
   health_check_grace_period = 60
 

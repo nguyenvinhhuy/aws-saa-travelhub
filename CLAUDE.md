@@ -51,8 +51,8 @@ com.travelhub.backend/
 └── BackendApplication.java
 ```
 
-Không có file nằm phẳng ở root feature — kể cả chỉ 1 file. `service/` luôn là interface, implementation nằm
-trong `service/impl/`, đặt tên `<Feature>ServiceImpl`.
+Không có file nằm phẳng ở root feature — kể cả chỉ 1 file. `service/` luôn là interface, implementation nằm trong
+`service/impl/`, đặt tên `<Feature>ServiceImpl`.
 
 ## 4. Coding convention
 

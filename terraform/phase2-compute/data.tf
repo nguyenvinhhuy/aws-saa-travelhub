@@ -1,5 +1,5 @@
-# Tra cứu VPC/subnet của Phase 1 qua tag, không dùng remote state —
-# giữ mỗi phase là 1 root module độc lập, apply/destroy riêng được.
+# Tra cứu VPC/subnet của Phase 1 qua tag, không dùng remote state — giữ mỗi phase là 1 root module độc lập,
+# apply/destroy riêng được.
 
 data "aws_vpc" "main" {
   filter {

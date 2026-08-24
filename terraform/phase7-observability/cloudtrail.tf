@@ -16,9 +16,8 @@ resource "aws_s3_bucket_public_access_block" "trail_logs" {
   restrict_public_buckets = true
 }
 
-# Policy đúng chuẩn AWS yêu cầu cho CloudTrail ghi log vào S3 — thiếu
-# statement này CloudTrail sẽ tạo trail được nhưng log không bao giờ xuất
-# hiện (lỗi rất hay gặp, không báo lỗi rõ ràng ở bước tạo trail).
+# Policy đúng chuẩn AWS yêu cầu cho CloudTrail ghi log vào S3 — thiếu statement này CloudTrail sẽ tạo trail được nhưng
+# log không bao giờ xuất hiện (lỗi rất hay gặp, không báo lỗi rõ ràng ở bước tạo trail).
 data "aws_iam_policy_document" "trail_bucket" {
   statement {
     sid       = "AWSCloudTrailAclCheck"

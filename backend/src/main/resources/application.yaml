@@ -47,3 +47,11 @@ app:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      # Chỉ expose "health" — các endpoint Actuator khác (env, beans...) lộ
+      # thông tin nhạy cảm nếu public.
+      exposure:
+        include: health

@@ -8,8 +8,8 @@ variable "project_name" {
   default = "travelhub"
 }
 
-# Nếu bạn không sở hữu domain thật, để trống 2 biến dưới — Phase 5 vẫn
-# chạy đầy đủ S3 + CloudFront, chỉ bỏ qua bước gắn Route 53.
+# Nếu bạn không sở hữu domain thật, để trống 2 biến dưới — Phase 5 vẫn chạy đầy đủ S3 + CloudFront, chỉ bỏ qua bước gắn
+# Route 53.
 variable "hosted_zone_id" {
   description = "Route 53 Hosted Zone ID — để trống nếu không có domain"
   type        = string

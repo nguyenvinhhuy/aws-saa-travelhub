@@ -60,13 +60,13 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public BookingResponse getBooking(Long id, Long currentUserId, boolean isAdmin) {
-        return bookingMapper.toResponse(getBookingOrThrow(id, currentUserId, isAdmin));
+        return bookingMapper.toResponse(getBookingEntityOrThrow(id, currentUserId, isAdmin));
     }
 
     @Override
     @Transactional
     public BookingResponse cancelBooking(Long id, Long currentUserId, boolean isAdmin) {
-        Booking booking = getBookingOrThrow(id, currentUserId, isAdmin);
+        Booking booking = getBookingEntityOrThrow(id, currentUserId, isAdmin);
         if (booking.getStatus() == BookingStatus.CANCELLED) {
             throw new BadRequestException("Booking already cancelled, id=" + id);
         }
@@ -77,20 +77,22 @@ public class BookingServiceImpl implements BookingService {
         return bookingMapper.toResponse(bookingRepository.save(booking));
     }
 
-    /**
-     * Fetches a booking entity, enforcing that only its owner or an admin may access it.
-     *
-     * @param id booking id
-     * @param currentUserId id of the user making the request
-     * @param isAdmin whether the requester is an admin
-     * @return the booking entity
-     */
-    private Booking getBookingOrThrow(Long id, Long currentUserId, boolean isAdmin) {
+    @Override
+    public Booking getBookingEntityOrThrow(Long id, Long currentUserId, boolean isAdmin) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Booking not found, id=" + id));
         if (!isAdmin && !booking.getUser().getId().equals(currentUserId)) {
             throw new ForbiddenException("Not allowed to access booking id=" + id);
         }
         return booking;
+    }
+
+    @Override
+    @Transactional
+    public void confirmBooking(Long id) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking not found, id=" + id));
+        booking.setStatus(BookingStatus.CONFIRMED);
+        bookingRepository.save(booking);
     }
 }

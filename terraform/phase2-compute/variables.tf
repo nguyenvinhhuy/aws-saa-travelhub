@@ -31,11 +31,16 @@ variable "desired_capacity" {
 
 variable "health_check_path" {
   type    = string
-  default = "/"
+  default = "/actuator/health"
 }
 
 variable "cpu_target_value" {
   description = "Target CPU % cho scaling policy (target tracking)"
   type        = number
   default     = 50
+}
+
+variable "github_repo" {
+  description = "\"owner/repo\" của GitHub repo chứa code — GitHub Actions chỉ được assume role deploy nếu chạy từ đúng repo này (OIDC trust condition)"
+  type        = string
 }

@@ -53,3 +53,12 @@ CREATE TABLE payments (
     transaction_ref VARCHAR(100)   NOT NULL UNIQUE,
     paid_at         TIMESTAMPTZ
 );
+
+CREATE TABLE idempotency_keys (
+    id              BIGSERIAL PRIMARY KEY,
+    user_id         BIGINT       NOT NULL REFERENCES users (id),
+    idempotency_key VARCHAR(255) NOT NULL,
+    payment_id      BIGINT       NOT NULL REFERENCES payments (id),
+    created_at      TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    UNIQUE (user_id, idempotency_key)
+);

@@ -5,9 +5,8 @@ resource "aws_kms_key" "app" {
   deletion_window_in_days = 7
   enable_key_rotation      = true
 
-  # Key policy khác IAM policy: đây là "resource policy" của chính KMS key —
-  # thiếu statement cho root account sẽ tự khoá key khỏi mọi IAM principal,
-  # kể cả admin. Đây là lỗi rất hay gặp khi mới học KMS.
+  # Key policy khác IAM policy: đây là "resource policy" của chính KMS key — thiếu statement cho root account sẽ tự khoá
+  # key khỏi mọi IAM principal, kể cả admin. Đây là lỗi rất hay gặp khi mới học KMS.
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{

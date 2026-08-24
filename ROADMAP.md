@@ -1,8 +1,7 @@
 # Lộ trình 8 phase — vừa ôn thi vừa build portfolio
 
-Mỗi phase map tới domain SAA-C03 tương ứng, để bạn biết mình đang "trả bài"
-phần nào của kỳ thi. Thời lượng ước tính cho người đã học xong khóa, cần
-thực hành lại.
+Mỗi phase map tới domain SAA-C03 tương ứng, để bạn biết mình đang "trả bài" phần nào của kỳ thi. Thời lượng ước tính cho
+người đã học xong khóa, cần thực hành lại.
 
 | Phase | Nội dung | SAA-C03 Domain | Thời gian | Chi phí thực hành |
 |-------|----------|-----------------|-----------|---------------------|
@@ -20,16 +19,15 @@ thực hành lại.
 
 ## Vì sao thứ tự này
 
-- Phase 1 (networking) là nền của mọi thứ sau — và đúng phần thi hỏi nhiều
-  nhất nhưng dễ bị bỏ qua nếu chỉ học lý thuyết.
-- Phase 2-3 là "xương sống" của Domain 1 (Resilient Architecture) — ASG,
-  Multi-AZ, Read Replica là các câu hỏi kinh điển trong đề thi.
-- Phase 4-5 dạy tư duy decoupling — chủ đề SAA-C03 rất thích hỏi ("làm sao
-  giảm coupling giữa 2 service", "xử lý traffic đột biến").
-- Phase 6-7 dễ bị bỏ quên khi tự học nhưng chiếm khá nhiều điểm thi
-  (Domain 3: Secure Architecture ~30%).
-- Phase 8 (DR) là phần biến kiến thức lý thuyết thành hiểu thật — bạn sẽ
-  nhớ RTO/RPO khác gì Multi-AZ vs Read Replica sau khi tự tay làm failover.
+- Phase 1 (networking) là nền của mọi thứ sau — và đúng phần thi hỏi nhiều nhất nhưng dễ bị bỏ qua nếu chỉ học lý
+  thuyết.
+- Phase 2-3 là "xương sống" của Domain 1 (Resilient Architecture) — ASG, Multi-AZ, Read Replica là các câu hỏi kinh điển
+  trong đề thi.
+- Phase 4-5 dạy tư duy decoupling — chủ đề SAA-C03 rất thích hỏi ("làm sao giảm coupling giữa 2 service", "xử lý traffic
+  đột biến").
+- Phase 6-7 dễ bị bỏ quên khi tự học nhưng chiếm khá nhiều điểm thi (Domain 3: Secure Architecture ~30%).
+- Phase 8 (DR) là phần biến kiến thức lý thuyết thành hiểu thật — bạn sẽ nhớ RTO/RPO khác gì Multi-AZ vs Read Replica
+  sau khi tự tay làm failover.
 
 ## Sau khi xong: checklist portfolio
 

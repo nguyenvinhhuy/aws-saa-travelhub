@@ -29,16 +29,14 @@ variable "private_subnet_cidrs" {
   default = ["10.0.10.0/24", "10.0.11.0/24"]
 }
 
-# IP của bạn để SSH vào NAT/bastion — KHÔNG mở 0.0.0.0/0 cho port 22.
-# Lấy IP hiện tại: curl.exe ifconfig.me (thêm /32)
+# IP của bạn để SSH vào NAT/bastion — KHÔNG mở 0.0.0.0/0 cho port 22. Lấy IP hiện tại: curl.exe ifconfig.me (thêm /32)
 variable "my_ip_cidr" {
   description = "IP cá nhân dạng x.x.x.x/32 để cho phép SSH — bắt buộc set, không có default cố ý"
   type        = string
 }
 
-# NAT Gateway tốn ~$32/tháng, KHÔNG free tier. Mặc định tắt.
-# Bật = true chỉ khi thực sự cần internet ra ngoài từ private subnet,
-# và nên dùng NAT Instance (free tier) thay vì NAT Gateway.
+# NAT Gateway tốn ~$32/tháng, KHÔNG free tier. Mặc định tắt. Bật = true chỉ khi thực sự cần internet ra ngoài từ private
+# subnet, và nên dùng NAT Instance (free tier) thay vì NAT Gateway.
 variable "enable_nat_instance" {
   description = "Bật NAT instance (free tier t3.micro) để private subnet có internet ra ngoài"
   type        = bool

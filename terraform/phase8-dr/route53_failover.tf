@@ -1,8 +1,6 @@
-# Hosted Zone ID cố định của AWS cho S3 static website endpoint theo region
-# (khác hoàn toàn hosted zone của bucket bạn — đây là zone id do AWS quản lý
-# để Route 53 alias trỏ vào được). Nguồn: AWS General Reference - S3 website
-# endpoints. Nếu đổi dr_region sang region không có trong map, phải tự bổ
-# sung giá trị tương ứng.
+# Hosted Zone ID cố định của AWS cho S3 static website endpoint theo region (khác hoàn toàn hosted zone của bucket bạn —
+# đây là zone id do AWS quản lý để Route 53 alias trỏ vào được). Nguồn: AWS General Reference - S3 website endpoints.
+# Nếu đổi dr_region sang region không có trong map, phải tự bổ sung giá trị tương ứng.
 locals {
   s3_website_hosted_zone_ids = {
     "us-east-1"      = "Z3AQBSTGFYJSTF"
@@ -66,9 +64,8 @@ resource "aws_route53_record" "secondary" {
     type = "SECONDARY"
   }
 
-  # ALIAS chứ không phải CNAME — CNAME không thể tồn tại song song với
-  # record A (primary) trên cùng 1 name, ALIAS thì được vì Route 53 tự
-  # resolve ở tầng API, không tạo record DNS CNAME thật.
+  # ALIAS chứ không phải CNAME — CNAME không thể tồn tại song song với record A (primary) trên cùng 1 name, ALIAS thì
+  # được vì Route 53 tự resolve ở tầng API, không tạo record DNS CNAME thật.
   alias {
     name                   = aws_s3_bucket_website_configuration.dr_site.website_endpoint
     zone_id                = local.s3_website_hosted_zone_ids[var.dr_region]

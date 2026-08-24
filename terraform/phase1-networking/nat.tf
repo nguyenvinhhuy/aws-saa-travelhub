@@ -1,7 +1,6 @@
-# NAT Instance thay cho NAT Gateway để né phí ~$32/tháng.
-# Đây là NAT "lab-grade": cấu hình bằng user_data (ip_forward + iptables
-# MASQUERADE), không persist qua reboot bằng service riêng — đủ dùng cho
-# mục đích học, KHÔNG dùng cho production thật.
+# NAT Instance thay cho NAT Gateway để né phí ~$32/tháng. Đây là NAT "lab-grade": cấu hình bằng user_data (ip_forward +
+# iptables MASQUERADE), không persist qua reboot bằng service riêng — đủ dùng cho mục đích học, KHÔNG dùng cho
+# production thật.
 
 data "aws_ami" "al2023" {
   most_recent = true

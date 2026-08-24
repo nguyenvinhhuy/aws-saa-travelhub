@@ -34,8 +34,8 @@ resource "aws_s3_object" "index" {
   content_type = "text/html"
 }
 
-# Bucket policy chỉ cho phép CloudFront (qua OAC) đọc — S3 vẫn hoàn toàn
-# private, không có request trực tiếp nào tới S3 được phép.
+# Bucket policy chỉ cho phép CloudFront (qua OAC) đọc — S3 vẫn hoàn toàn private, không có request trực tiếp nào tới S3
+# được phép.
 data "aws_iam_policy_document" "frontend_oac" {
   statement {
     sid       = "AllowCloudFrontServicePrincipal"

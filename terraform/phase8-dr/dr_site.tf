@@ -1,6 +1,5 @@
-# Site tĩnh ở region phụ — dùng làm target SECONDARY cho Route 53 failover
-# routing khi ALB (region chính) unhealthy. Chỉ là trang "đang bảo trì",
-# không có dữ liệu nhạy cảm nên public read là chấp nhận được ở đây.
+# Site tĩnh ở region phụ — dùng làm target SECONDARY cho Route 53 failover routing khi ALB (region chính) unhealthy. Chỉ
+# là trang "đang bảo trì", không có dữ liệu nhạy cảm nên public read là chấp nhận được ở đây.
 
 resource "aws_s3_bucket" "dr_site" {
   provider = aws.dr

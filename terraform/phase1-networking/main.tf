@@ -64,8 +64,8 @@ resource "aws_subnet" "private" {
   }
 }
 
-# 1 route table riêng cho mỗi private subnet, để nếu NAT instance đặt ở
-# 1 AZ thì có thể mở rộng sang NAT-per-AZ dễ dàng sau này.
+# 1 route table riêng cho mỗi private subnet, để nếu NAT instance đặt ở 1 AZ thì có thể mở rộng sang NAT-per-AZ dễ dàng
+# sau này.
 resource "aws_route_table" "private" {
   count  = length(aws_subnet.private)
   vpc_id = aws_vpc.main.id

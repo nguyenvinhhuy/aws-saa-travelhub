@@ -1,5 +1,5 @@
-# Session/cart store — pay-per-request nên gần như $0 ở quy mô học tập,
-# và always-free-tier 25GB/25 WCU-RCU nếu dùng PROVISIONED thay vào.
+# Session/cart store — pay-per-request nên gần như $0 ở quy mô học tập, và always-free-tier 25GB/25 WCU-RCU nếu dùng
+# PROVISIONED thay vào.
 
 resource "aws_dynamodb_table" "sessions" {
   name         = "${var.project_name}-sessions"
