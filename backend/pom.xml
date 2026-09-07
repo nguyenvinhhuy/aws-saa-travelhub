@@ -18,7 +18,7 @@
 
   <properties>
     <java.version>25</java.version>
-    <aws-sdk.version>2.53.0</aws-sdk.version>
+    <aws-sdk.version>2.54.12</aws-sdk.version>
     <spring-security.version>7.1.0</spring-security.version>
     <spring-cloud-aws.version>4.1.0</spring-cloud-aws.version>
     <mapstruct.version>1.6.3</mapstruct.version>
